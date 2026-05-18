@@ -2,14 +2,25 @@
 defined('TYPO3')  OR  die ('Access denied.');
 
 
-$GLOBALS['TCA']['tt_content']['types']['list']['subtypes_excludelist']['w_query2csv_export'] = 'layout,select_key';
+//use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
+use TYPO3\CMS\Extbase\Utility\ExtensionUtility;
 
-\TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addPlugin([
+
+/*
+ExtensionManagementUtility::addPlugin([
 		'LLL:EXT:w_query2csv/Resources/Private/Language/locallang_db.xlf:tt_content.list_type_export',
 		'w_query2csv_export',
 		'ext-wquery2csv-plugin',    // icon
 	],
-	'list_type',
+	ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT,
 	'w_query2csv'
 );
+*/
 
+// Add plugin to content element wizard
+ExtensionUtility::registerPlugin(
+    'WQuery2csv',
+    'Export',
+    'LLL:EXT:w_query2csv/Resources/Private/Language/locallang_db.xlf:tt_content.list_type_export',
+    'ext-wquery2csv-plugin'
+);

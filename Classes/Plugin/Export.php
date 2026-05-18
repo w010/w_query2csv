@@ -6,9 +6,10 @@
 *  All rights reserved
 *
 ***************************************************************/
-
-
+use WoloPl\WQuery2csv\Core;
+use WoloPl\WQuery2csv\Disposition;
 use Psr\Http\Message\ServerRequestInterface;
+use TYPO3\CMS\Core\Core\Environment;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Frontend\ContentObject\ContentObjectRenderer;
 
@@ -20,7 +21,7 @@ use TYPO3\CMS\Frontend\ContentObject\ContentObjectRenderer;
  * @package	TYPO3
  * @subpackage	tx_wquery2csv
  */
-class tx_wquery2csv_export  {
+class Export  {
 
     /**
      * The back-reference to the mother cObj object set at call time
@@ -86,7 +87,7 @@ class tx_wquery2csv_export  {
         $this->_setFileConfig();
 
         // create core object
-        $Core = GeneralUtility::makeInstance(\WoloPl\WQuery2csv\Core::class, $this, $this->file_config);
+        $Core = GeneralUtility::makeInstance(Core::class, $this, $this->file_config);
 
 
         try {
@@ -126,7 +127,7 @@ class tx_wquery2csv_export  {
             print '</pre>';
         }
         else if ($csv)    {
-            GeneralUtility::makeInstance(\WoloPl\WQuery2csv\Disposition::class)->sendFile($csv, $this->file_config['output.']);
+            GeneralUtility::makeInstance(Disposition::class)->sendFile($csv, $this->file_config['output.']);
         }
         else    {
             print 'Error: no data to output';
@@ -144,7 +145,7 @@ class tx_wquery2csv_export  {
 	protected function isDebugEnabled(): bool {
         $debug_mode = $this->request->getParsedBody()['debug'] ?? $this->request->getQueryParams()['debug'] ?? '';
 	    return ($debug_mode  &&  ($this->conf['debug_allowed'] ?? false)
-			||  ($debug_mode  &&  \TYPO3\CMS\Core\Core\Environment::getContext()->isDevelopment()));
+			||  ($debug_mode  &&  Environment::getContext()->isDevelopment()));
     }
 
 
@@ -173,7 +174,7 @@ class tx_wquery2csv_export  {
 
 	    // if no key config and defaults not allowed
 	    if ($this->file_key  &&  !$this->file_config) {
-		    Throw new Exception('<b>Error:</b> Given file key "' . $this->file_key . '" is not configured!');
+		    Throw new Exception('<b>Error:</b> Given file key "' . $this->file_key . '" is not configured!', 2211551477);
 	    }
 
 

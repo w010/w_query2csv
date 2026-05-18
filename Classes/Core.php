@@ -46,7 +46,7 @@ class Core	{
 	/**
 	 * @var ContentObjectRenderer|null
      */
-	public ?ContentObjectRenderer $cObj = null;
+	protected ?ContentObjectRenderer $cObj = null;
 
 
 
@@ -261,7 +261,7 @@ class Core	{
 
 	    if (!$output['no_header_row']) {
 	        $headerRowLabels = $fieldNames;
-            
+
             // process header fields - column names
             foreach($headerRowLabels as $field_index => $field)  {
                 // process field with userfunction
@@ -280,7 +280,7 @@ class Core	{
                     $headerRowLabels[$field_index] = GeneralUtility::callUserFunction($process_method, $params, $this);
                 }
             }
-            
+
 			// postprocess header row - fieldnames / labels
 			if (is_array($output['postprocessors_header.'])) {
 				foreach ($output['postprocessors_header.'] as $key => $config) {
@@ -398,6 +398,11 @@ class Core	{
     public function getDatabaseConnection(): \mysqli {
         $pool = GeneralUtility::makeInstance(ConnectionPool::class);
 		return $pool->getConnectionByName('Default')->getNativeConnection();
+    }
+
+    public function setContentObjectRenderer(ContentObjectRenderer $cObj): void
+    {
+        $this->cObj = $cObj;
     }
 }
 
